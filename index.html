@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Milerange</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #7f1d1d;
+  color: white;
+}
+
+/* HEADER */
+.header {
+  background: #991b1b;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: bold;
+}
+
+/* 🔴 PULSING M LOGO */
+.logo-box {
+  width: 35px;
+  height: 35px;
+  background: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: bold;
+
+  /* animation added here */
+  animation: pulseRed 1.6s infinite;
+}
+
+/* 🔥 RED NEON PULSE ANIMATION */
+@keyframes pulseRed {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 5px #ef4444, 0 0 10px #ef4444;
+  }
+
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px #ff0000, 0 0 30px #ef4444, 0 0 50px #b91c1c;
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 5px #ef4444, 0 0 10px #ef4444;
+  }
+}
+
+/* LAYOUT */
+.container {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* PROFILE */
+.profile {
+  width: 200px;
+  background: #450a0a;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* FEED */
+.feed {
+  width: 500px;
+}
+
+.post-box {
+  background: #991b1b;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.post-box input {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+button {
+  padding: 8px 12px;
+  background: #ef4444;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.post {
+  background: #450a0a;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .feed, .profile {
+    width: 95%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <div class="logo-box">M</div>
+    Milerange
+  </div>
+  <div>Home | Profile | Settings</div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- PROFILE -->
+  <div class="profile">
+    <div class="avatar">M</div>
+    <h3>User123</h3>
+    <p>Welcome to Milerange</p>
+  </div>
+
+  <!-- FEED -->
+  <div class="feed">
+
+    <div class="post-box">
+      <input id="postInput" placeholder="What's on your mind?">
+      <button onclick="createPost()">Post</button>
+    </div>
+
+    <div id="posts">
+      <div class="post">
+        Welcome to Milerange 🔥
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function createPost() {
+  const input = document.getElementById("postInput");
+  if (!input.value) return;
+
+  const post = document.createElement("div");
+  post.className = "post";
+  post.innerText = input.value;
+
+  document.getElementById("posts").prepend(post);
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
